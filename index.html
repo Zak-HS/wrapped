@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBoMM Wrapped 2026</title>
+<meta name="claude:search" content="A tap-through story-style year-in-review of a Valorant five-stack's 2026 competitive season, styled after a 2026 music streaming year recap. Dark grainy screens with blurred neon gradient blobs, huge wide bold numbers, animated counters and a progress bar. Roasts each player with agent and gun stats, duo records, map records, and slots for funny clips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1b1d;--cyan:#a8f2ef;--lav:#9fa0f5;--sal:#f5897c;--lime:#b9e75c;--pink:#f59ad8;--gold:#f7c66b;--c:var(--cyan)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:#fff;font:500 16px/1.35 Archivo,system-ui,sans-serif;font-stretch:110%;display:grid;place-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+#story{position:relative;width:min(100vw,calc(100svh * 9 / 19.5 + 60px));height:100svh;max-width:480px;overflow:hidden;background:var(--bg);isolation:isolate}
+@media(min-width:600px){#story{height:min(100svh - 32px,920px);border-radius:22px;box-shadow:0 30px 90px #000}}
+#grain{position:absolute;inset:-50%;z-index:20;pointer-events:none;opacity:.16;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{translate:0 0}20%{translate:-4% 3%}40%{translate:3% -5%}60%{translate:-6% 2%}80%{translate:5% 4%}}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 28px 90px;gap:14px;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .5s}
+.slide>:not(.fx){position:relative;z-index:3}
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;display:block;border-radius:50%;filter:blur(28px)}
+/* concentric arcs (top+bottom) */
+.arcs i{left:50%;width:160%;height:58%;translate:-50% 0;border-radius:0;background:repeating-radial-gradient(ellipse 60% 50% at 50% 0%,transparent 0 7%,var(--a) 9.5%,var(--b) 12.5%,var(--d) 15.5%,var(--b) 18.5%,var(--a) 21%,transparent 23.5%);filter:blur(10px) saturate(1.4);-webkit-mask:radial-gradient(ellipse 70% 100% at 50% 0,#000 55%,transparent 75%);mask:radial-gradient(ellipse 70% 100% at 50% 0,#000 55%,transparent 75%)}
+.arcs i:first-child{top:-6%}
+.arcs i:last-child{bottom:-6%;rotate:180deg}
+.on .arcs i{animation:breathe 6s ease-in-out infinite alternate}
+@keyframes breathe{from{scale:1 .9;opacity:.75}to{scale:1.1 1.05;opacity:1}}
+/* corner blobs */
+.blobs i{width:120%;height:42%;background:radial-gradient(closest-side,var(--d),var(--b) 40%,var(--a) 70%,transparent)}
+.blobs i:first-child{top:-22%;left:-45%;rotate:-18deg}
+.blobs i:last-child{bottom:-20%;right:-40%;rotate:-14deg}
+.on .blobs i{animation:drift 9s ease-in-out infinite alternate}
+.on .blobs i:last-child{animation-direction:alternate-reverse}
+@keyframes drift{from{translate:0 0;rotate:-18deg}to{translate:12% 6%;rotate:-4deg}}
+/* center glow */
+.glow i{left:50%;top:50%;width:90%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:.35}
+.on .glow i{animation:pulse 4s ease-in-out infinite alternate}
+@keyframes pulse{to{scale:1.25;opacity:.55}}
+.p6{--a:#d0122e;--b:#1e9a50;--d:#f7c66b}
+.p7{--a:#1e9a50;--b:#d0122e;--d:#fff4d6}
+#snow{position:absolute;inset:0;z-index:15;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(3px 3px at 120px 80px,#fffd,transparent),radial-gradient(2px 2px at 200px 150px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 200px,#fffc,transparent),radial-gradient(2.5px 2.5px at 260px 40px,#fff,transparent),radial-gradient(2px 2px at 160px 230px,#fffb,transparent);background-size:300px 260px;opacity:.75;animation:snow 14s linear infinite}
+#snow::after{content:"";position:absolute;inset:0;background:inherit;background-size:180px 200px;opacity:.6;animation:snow2 9s linear infinite}
+@keyframes snow{from{background-position:0 0}to{background-position:60px 780px}}
+@keyframes snow2{from{background-position:0 0}to{background-position:-40px 600px}}
+.hat{display:inline-block;font-weight:900;font-stretch:125%;font-size:13px;color:#fff;background:#d0122e;padding:7px 14px;border-radius:99px;letter-spacing:.02em}
+.p1{--a:#5b4bff;--b:#7fd6ea;--d:#5d8f12}
+.p2{--a:#ff4d3d;--b:#6b6cff;--d:#2fd0c9}
+.p3{--a:#f0f;--b:#ff7a59;--d:#ffd36b}
+.p4{--a:#2a7b2a;--b:#a8f2ef;--d:#6b6cff}
+.p5{--a:#ff3e7a;--b:#ffb84d;--d:#7a5cff}
+h1,h2,.n{font-weight:900;font-stretch:125%;margin:0;line-height:.95;letter-spacing:-.01em;color:var(--c)}
+h1{font-size:clamp(40px,12vw,60px)}
+h2{font-size:clamp(26px,8vw,38px)}
+.n{font-size:clamp(76px,26vw,132px);line-height:.9;letter-spacing:-.03em}
+.n.mid{font-size:clamp(56px,18vw,92px)}
+.k{font-weight:800;font-stretch:125%;font-size:clamp(20px,6vw,28px);color:var(--c)}
+.lbl{font-weight:900;font-stretch:125%;font-size:clamp(22px,7vw,34px);color:var(--c);line-height:1.05}
+p{margin:0;font-size:17px;max-width:30ch;color:#fffd}
+p b{color:var(--c);font-weight:800}
+.sm{font-size:14px;opacity:.75}
+.tag{font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px;background:#fff1;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.rows{display:grid;gap:9px;width:100%;max-width:340px;text-align:left}
+.row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:baseline;font-weight:700;font-size:17px}
+.row span:first-child{font-weight:900;color:var(--c)}
+.row b{font-weight:900;font-stretch:125%;color:var(--c)}
+.bars{display:grid;gap:8px;width:100%;max-width:340px;text-align:left}
+.bar{display:grid;grid-template-columns:88px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.bar i{display:block;height:16px;border-radius:9px;background:var(--c);transform-origin:left}
+.on .bar i{animation:grow 1.2s cubic-bezier(.2,.9,.3,1) both .7s}
+@keyframes grow{from{scale:0 1}}
+.recs{display:grid;gap:4px;width:100%}.recs div{display:flex;align-items:baseline;justify-content:center;gap:12px}.recs b{font-weight:900;font-stretch:125%;font-size:clamp(60px,20vw,104px);line-height:.95;color:var(--c);letter-spacing:-.03em}.recs span{font-weight:900;font-stretch:125%;font-size:clamp(20px,6vw,30px);color:var(--c);width:4.2em;text-align:left}
+.clip{width:min(78%,300px);aspect-ratio:9/16;max-height:52svh;border-radius:16px;border:2px dashed color-mix(in srgb,var(--c) 60%,transparent);background:#0006;display:grid;place-items:center;align-content:center;gap:6px;padding:16px;color:var(--c);font-weight:800;font-stretch:125%}
+.clip small{font-weight:500;font-stretch:100%;font-size:13px;opacity:.75;color:#fff}
+.clip.wide{width:100%;aspect-ratio:16/9;max-height:none;padding:0;border:0;overflow:hidden;box-shadow:0 10px 40px #0008}
+.clip video{width:100%;height:100%;object-fit:cover;border-radius:14px}
+/* reveal */
+.on .r{animation:blurin .8s cubic-bezier(.2,.8,.2,1) both}
+.on .r:nth-child(3){animation-delay:.15s}.on .r:nth-child(4){animation-delay:.9s}.on .r:nth-child(5){animation-delay:1.6s}.on .r:nth-child(6){animation-delay:2.3s}.on .r:nth-child(7){animation-delay:3s}.on .r:nth-child(8){animation-delay:3.6s}
+@keyframes blurin{from{opacity:0;filter:blur(14px);translate:0 24px}}
+.on .pop{animation:pop .9s cubic-bezier(.2,1.6,.35,1) both .4s}
+@keyframes pop{from{opacity:0;scale:.3;filter:blur(10px)}}
+/* chrome */
+.ctl{position:absolute;top:22px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:#2a2d40cc;color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+#back{left:16px}#pause{right:16px}
+#brand{position:absolute;top:30px;left:50%;translate:-50% 0;z-index:30;font-weight:900;font-stretch:125%;font-size:13px;letter-spacing:.02em;padding:8px 14px;border-radius:99px;background:#fff;color:#111}
+#bar{position:absolute;left:28px;right:28px;bottom:34px;height:4px;border-radius:4px;background:#fff3;z-index:30;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px}
+#tapL,#tapR{position:absolute;top:84px;bottom:60px;z-index:10;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tapL{left:0;width:30%}#tapR{right:0;width:70%}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.slide>.btn{z-index:12;background:#fff;color:#111;border:0;border-radius:99px;padding:13px 24px;font:900 16px Archivo,sans-serif;font-stretch:125%;min-height:44px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="story">
+  <div id="grain"></div>
+  <div id="snow"></div>
+  <button class="ctl" id="back" aria-label="Previous slide">‹</button>
+  <div id="brand">BBoMM '26</div>
+  <button class="ctl" id="pause" aria-label="Pause">❚❚</button>
+    <section class="slide p6" style="--c:var(--gold)" data-fx="arcs" data-dur="6">
+    <p class="k r">BBoMM</p>
+    <h1 class="pop">Your 2026<br>Wrapped</h1>
+    <p class="sm r">Tap to continue</p>
+  </section>
+
+  <section class="slide p4" style="--c:var(--cyan)" data-fx="glow">
+    <p class="k r">This year the stack played</p>
+    <div class="n pop" data-n="433">433</div>
+    <div class="lbl r">five-stack games</div>
+    <p class="r">That's <b>9,167 rounds</b> and roughly <b>240 hours</b> of "my bad, my bad".</p>
+  </section>
+
+  <section class="slide p2" style="--c:var(--sal)" data-fx="blobs">
+    <p class="k r">Your record</p>
+    <div class="recs pop"><div><b data-n="207">207</b><span>wins</span></div><div><b data-n="222">222</b><span>losses</span></div><div><b>4</b><span>draws</span></div></div>
+    <p class="r">A <b>47.8%</b> win rate. Five grown adults, coordinated on Discord, losing to people who queue alone.</p>
+  </section>
+
+  <section class="slide p1" style="--c:var(--lime)" data-fx="arcs">
+    <p class="k r">Favourite time to queue</p>
+    <div class="n pop">8pm</div>
+    <div class="lbl r">153 games started then</div>
+    <div class="bars r">
+      <div class="bar"><span>Monday</span><i style="width:100%"></i><span>98</span></div>
+      <div class="bar"><span>Sunday</span><i style="width:89%"></i><span>87</span></div>
+      <div class="bar"><span>Tuesday</span><i style="width:81%"></i><span>79</span></div>
+      <div class="bar"><span>Thursday</span><i style="width:66%"></i><span>65</span></div>
+      <div class="bar"><span>Friday</span><i style="width:53%"></i><span>52</span></div>
+      <div class="bar"><span>Wednesday</span><i style="width:34%"></i><span>33</span></div>
+      <div class="bar"><span>Saturday</span><i style="width:19%"></i><span>19</span></div>
+    </div>
+    <p class="sm r">Games per day of the week. Saturdays are for people with plans.</p>
+  </section>
+
+  <section class="slide p6" style="--c:var(--sal)" data-fx="glow">
+    <p class="k r">The darkest month</p>
+    <h1 class="pop">June</h1>
+    <div class="lbl r">5 wins in 26 games</div>
+    <div class="rows r">
+      <div class="row"><span>26</span><span>quiver</span><b>0.99 K/D</b></div>
+      <div class="row"><span>26</span><span>debaser</span><b>1.11 K/D</b></div>
+      <div class="row"><span>23</span><span>lukemortism</span><b>0.95 K/D</b></div>
+      <div class="row"><span>16</span><span>prodew</span><b>0.72 K/D</b></div>
+      <div class="row"><span>14</span><span>Splosive</span><b>0.73 K/D</b></div>
+    </div>
+    <p class="sm r">Games played in June, most first. quiver and debaser played every single one and still couldn't fix it. Splosive won one game in 14.</p>
+  </section>
+
+  <section class="slide p3" style="--c:var(--gold)" data-fx="blobs">
+    <p class="k r">Longest game of the year</p>
+    <div class="n mid pop">17–17</div>
+    <div class="lbl r">Summit, 26 October</div>
+    <p class="r">34 rounds of pain, and then it was a <b>draw</b>. Nobody won, everybody lost.</p>
+  </section>
+
+
+
+  <section class="slide p5" style="--c:var(--pink)" data-fx="blobs">
+    <span class="tag r">Splosive · Most Carried</span>
+    <p class="k r">Bottom of the scoreboard</p>
+    <div class="n pop" data-n="74">74</div>
+    <div class="lbl r">times out of 195</div>
+    <p class="r"><b>40 wins</b> with Splosive dead last. Top frag 6 times all year. The backpack has a backpack.</p>
+  </section>
+
+  <section class="slide p2" style="--c:var(--sal)" data-fx="glow">
+    <span class="tag r">Voo · The Curse</span>
+    <p class="k r">Bottom fragged in</p>
+    <div class="n pop" data-n="66" data-suf="%">66%</div>
+    <div class="lbl r">of stack games</div>
+    <p class="r">108 out of 163. Average spot on the scoreboard: <b>4.5 out of 5</b>. Top frag twice. Twice.</p>
+  </section>
+
+  <section class="slide p4" style="--c:var(--sal)" data-fx="blobs">
+    <span class="tag r">Voo · Rock bottom</span>
+    <p class="k r">16 May, Breeze, KAY/O</p>
+    <div class="n mid pop">0 / 13</div>
+    <div class="lbl r">20 ACS</div>
+    <p class="r">Zero kills. Played <b>Harbor</b> 3 times for a 0.27 K/D. 16 kills with the <b>Ares</b>, more than the rest of the stack combined.</p>
+    <p class="sm r">Stack win rate with Voo: 37%. With Voo and bigdaddybrim: 22%.</p>
+  </section>
+
+  <section class="slide p3" style="--c:var(--lime)" data-fx="arcs">
+    <span class="tag r">prodew · Stinger Main</span>
+    <p class="k r">Kills with the Stinger</p>
+    <div class="n pop" data-n="372">372</div>
+    <div class="lbl r">second favourite gun</div>
+    <p class="r">Meanwhile, Operator kills all year: <b>3</b>. Headshot rate: <b>11.7%</b>, lowest in the stack. Aims at ankles exclusively.</p>
+  </section>
+
+  <section class="slide p1" style="--c:var(--lime)" data-fx="blobs">
+    <span class="tag r">prodew · Lucky Charm</span>
+    <p class="k r">Wins while bottom fragging</p>
+    <div class="n pop" data-n="57">57</div>
+    <div class="lbl r">most in the stack</div>
+    <p class="r">0.81 K/D, but a <b>50% win rate</b>. Died first 619 times. Played KAY/O 4 times, won none, 0.46 K/D. Please stay on Omen.</p>
+    <p class="sm r">Got team-killed by debaser 4 times. Probably deserved one.</p>
+  </section>
+
+  <section class="slide p2" style="--c:var(--cyan)" data-fx="glow">
+    <span class="tag r">quiver · Never Play Harbor Again</span>
+    <p class="k r">Harbor win rate</p>
+    <div class="n pop" data-n="25" data-suf="%">25%</div>
+    <div class="lbl r">over 16 games</div>
+    <p class="r">Also 25% on Chamber and 35% on Jett. On Neon? <b>53% over 158 games.</b> The man has one setting.</p>
+  </section>
+
+  <section class="slide p5" style="--c:var(--cyan)" data-fx="arcs">
+    <span class="tag r">quiver · Spray and Pray</span>
+    <div class="rows r">
+      <div class="row"><span>1</span><span>Phantom</span><b>2,485</b></div>
+      <div class="row"><span>2</span><span>Vandal</span><b>752</b></div>
+      <div class="row"><span>3</span><span>Operator</span><b>603</b></div>
+      <div class="row"><span>4</span><span>Classic</span><b>477</b></div>
+      <div class="row"><span>5</span><span>Sheriff</span><b>423</b></div>
+      <div class="row"><span>6</span><span>Odin</span><b>411</b></div>
+      <div class="row"><span>7</span><span>Judge</span><b>296</b></div>
+    </div>
+    <p class="r"><b>411 Odin kills</b>. The rest of the stack has 271 between them. Most Judge kills too. <b>1,364 first kills, 1,156 first deaths</b>: a coin flip with a jetpack. 20 aces, though.</p>
+  </section>
+
+  <section class="slide p3" style="--c:var(--gold)" data-fx="blobs">
+    <span class="tag r">debaser · The Carrier</span>
+    <p class="k r">Average scoreboard spot</p>
+    <div class="n pop" data-n="2.11">2.11</div>
+    <div class="lbl r">best in the stack</div>
+    <p class="r">Top frag in <b>71 wins</b>. 27% headshots. Raze in 173 games. Somehow went <b>Ascendant 2 → Ascendant 1</b>. Carrying you lot is bad for your rank.</p>
+  </section>
+
+  <section class="slide p2" style="--c:var(--gold)" data-fx="glow">
+    <span class="tag r">debaser · Friendly Fire Champion</span>
+    <p class="k r">Teammates killed</p>
+    <div class="n pop" data-n="11">11</div>
+    <div class="lbl r">most in the stack</div>
+    <p class="r">prodew 4 times, quiver 3, luke 2. Plus <b>592 ability kills</b>, more kills with Raze nades than Splosive has with a Vandal (542).</p>
+  </section>
+
+  <section class="slide p4" style="--c:var(--pink)" data-fx="arcs">
+    <span class="tag r">lukemortism · Comfort Pick</span>
+    <p class="k r">Most played agent: Phoenix</p>
+    <div class="n pop" data-n="43" data-suf="%">43%</div>
+    <div class="lbl r">win rate on it</div>
+    <p class="r">On Vyse, Raze and Omen he wins 60%. Picks Phoenix anyway. Neon: <b>6 games, 0 wins.</b> Played the most stack games of anyone (397) and still learned nothing.</p>
+  </section>
+
+  <section class="slide p1" style="--c:var(--pink)" data-fx="glow">
+    <span class="tag r">lukemortism · Hero to zero</span>
+    <p class="k r">6 December, one night</p>
+    <div class="n mid pop">24/9 → 3/15</div>
+    <p class="r">Raze on Bind, then Chamber on Summit in a 1–13. Same evening, two completely different people.</p>
+    <p class="sm r">To be fair: 12 aces and 3,044 Phantom kills, most of any gun by anyone.</p>
+  </section>
+
+  <section class="slide p5" style="--c:var(--lime)" data-fx="blobs">
+    <span class="tag r">bigdaddybrim · Vandal or Nothing</span>
+    <p class="k r">Kills with a Vandal</p>
+    <div class="n pop" data-n="58" data-suf="%">58%</div>
+    <div class="lbl r">695 of 1,193</div>
+    <p class="r">Second best headshot rate in the stack (25%), then <b>one top frag in 92 games</b>. All aim, no impact. Tried Viper 10 times and won <b>once</b>.</p>
+  </section>
+
+  <section class="slide p3" style="--c:var(--cyan)" data-fx="arcs">
+    <span class="tag r">roppeerrrr · Suspiciously Good</span>
+    <p class="k r">Bottom fragged</p>
+    <div class="n pop" data-n="5">5</div>
+    <div class="lbl r">times in 158 games</div>
+    <p class="r">Best win rate in the stack at <b>51%</b>. 79 kills with a <b>Bulldog</b>. Who buys a Bulldog?</p>
+    <p class="sm r">Also died 5 times without an enemy involved in one Breeze game on 23 March. Spike, cliffs, own util. We don't know. We don't want to know.</p>
+  </section>
+
+  <section class="slide p2" style="--c:var(--lav)" data-fx="glow">
+    <span class="tag r">Penmental · Healer on Duty</span>
+    <p class="k r">Top frags in 95 games</p>
+    <div class="n pop">1</div>
+    <div class="lbl r">just the one</div>
+    <p class="r">Sage in 47 games at 40%. Sova: <b>8 games, 1 win.</b> Best game: 352 ACS in a 7–0 surrender. Peaked against people who'd given up.</p>
+  </section>
+
+  <section class="slide p4" style="--c:var(--lime)" data-fx="blobs">
+    <p class="k r">Dream team</p>
+    <h2 class="r">brim, debaser, luke, prodew, quiver</h2>
+    <div class="n pop" data-n="75" data-suf="%">75%</div>
+    <div class="lbl r">over 24 games</div>
+    <p class="r">The best lineup of the year, and the only thing on Santa's nice list. Notice who isn't in it.</p>
+  </section>
+
+  <section class="slide p5" style="--c:var(--sal)" data-fx="arcs">
+    <p class="k r">Cursed lineup</p>
+    <h2 class="r">Splosive, Voo, debaser, luke, quiver</h2>
+    <div class="n pop" data-n="34" data-suf="%">34%</div>
+    <div class="lbl r">over 35 games</div>
+    <p class="r">Two of these people should never be in a lobby together. Coal in both stockings. You know who you are.</p>
+  </section>
+
+  <section class="slide p3" style="--c:var(--gold)" data-fx="glow">
+    <p class="k r">Maps</p>
+    <h2 class="r">Bind good. Breeze bad.</h2>
+    <div class="bars r">
+      <div class="bar"><span>Bind</span><i style="width:66%"></i><span>66%</span></div>
+      <div class="bar"><span>Sunset</span><i style="width:62%"></i><span>62%</span></div>
+      <div class="bar"><span>Fracture</span><i style="width:62%"></i><span>62%</span></div>
+      <div class="bar"><span>Haven</span><i style="width:52%"></i><span>52%</span></div>
+      <div class="bar"><span>Split</span><i style="width:40%"></i><span>40%</span></div>
+      <div class="bar"><span>Abyss</span><i style="width:30%"></i><span>30%</span></div>
+      <div class="bar"><span>Breeze</span><i style="width:23%"></i><span>23%</span></div>
+    </div>
+    <p class="sm r">Breeze: 7 wins in 31 games, including two 0–13s.</p>
+  </section>
+
+  <section class="slide p7" style="--c:var(--gold)" data-fx="blobs" data-dur="10">
+    <span class="hat r">Santa checked the stats</span>
+    <p class="k r">The 2026 naughty list</p>
+    <div class="rows r">
+      <div class="row"><span>1</span><span>The Carrier</span><b>debaser</b></div>
+      <div class="row"><span>2</span><span>Most Carried</span><b>Splosive</b></div>
+      <div class="row"><span>3</span><span>The Curse</span><b>Voo</b></div>
+      <div class="row"><span>4</span><span>Stinger Main</span><b>prodew</b></div>
+      <div class="row"><span>5</span><span>Ace Machine</span><b>quiver</b></div>
+      <div class="row"><span>6</span><span>Comfort Pick</span><b>luke</b></div>
+      <div class="row"><span>7</span><span>Vandal or Nothing</span><b>brim</b></div>
+      <div class="row"><span>8</span><span>Too Good</span><b>roppeerrrr</b></div>
+      <div class="row"><span>9</span><span>Healer</span><b>Penmental</b></div>
+    </div>
+    <p class="sm r">Screenshot this for the group chat.</p>
+  </section>
+
+  <section class="slide p6" style="--c:var(--gold)" data-fx="arcs" data-dur="12">
+    <h1 class="pop">Merry<br>Christmas</h1>
+    <p class="r">From the whole stack. See you in 2027: same stack, same Breeze, same June, probably.</p>
+    <button class="btn r" id="again">Watch again</button>
+    <p class="sm r" style="font-size:12px">From tracker.gg: every 2026 competitive game where five of these nine players were on the same team (2 Jan to 17 Dec). "Bottom frag" means lowest ACS on the team. Hours are an estimate.</p>
+  </section>
+
+  <button id="tapL" aria-label="Previous slide"></button>
+  <button id="tapR" aria-label="Next slide"></button>
+  <div id="bar"><i></i></div>
+</div>
+<script>
+{
+const story=document.getElementById('story');
+for(const s of story.querySelectorAll('.slide')){const t=s.dataset.fx||'arcs';const fx=document.createElement('div');fx.className='fx '+t;fx.innerHTML=t==='glow'?'<i></i>':'<i></i><i></i>';s.prepend(fx)}
+const slides=[...story.querySelectorAll('.slide')];
+const barI=document.querySelector('#bar i');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,t0=performance.now(),el=0,paused=false,held=false,hold=0;
+const dur=s=>+(s.dataset.dur||7)*1000;
+const fmt=n=>n.toLocaleString('en-GB',{maximumFractionDigits:2});
+function count(e){
+  const end=+e.dataset.n,dec=(e.dataset.n.split('.')[1]||'').length,suf=e.dataset.suf||'',s=slides[i],st=performance.now()+400,d=1400;
+  const step=now=>{const p=Math.max(0,Math.min(1,(now-st)/d));const v=end*(1-(1-p)**3);e.textContent=(dec?v.toFixed(dec):fmt(Math.round(v)))+suf;if(p<1&&s.classList.contains('on'))requestAnimationFrame(step);else e.textContent=(dec?end.toFixed(dec):fmt(end))+suf};
+  requestAnimationFrame(step);
+}
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>{if(k===i){s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}else s.classList.remove('on')});
+  if(!reduce)slides[i].querySelectorAll('[data-n]').forEach(count);
+  slides.forEach((s,k)=>{if(k!==i)s.querySelectorAll('video').forEach(v=>v.pause())});
+  slides[i].querySelectorAll('video').forEach(v=>{v.currentTime=0;v.muted=false;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})});
+  el=0;t0=performance.now();
+  window.claude?.hot?.snapshot?.(()=>({i}));
+}
+function tick(now){
+  if(!paused)el+=now-t0;t0=now;
+  const p=Math.min(1,el/dur(slides[i]));
+  barI.style.width=((i+p)/slides.length*100)+'%';
+  if(p>=1&&i<slides.length-1)show(i+1);
+  requestAnimationFrame(tick);
+}
+const pb=document.getElementById('pause');
+const setP=v=>{paused=v;pb.textContent=v?'▶':'❚❚';pb.setAttribute('aria-label',v?'Play':'Pause')};
+pb.addEventListener('click',()=>setP(!paused));
+document.getElementById('back').addEventListener('click',()=>show(i-1));
+for(const [b,d] of [[document.getElementById('tapL'),-1],[document.getElementById('tapR'),1]]){
+  b.addEventListener('pointerdown',()=>{held=false;clearTimeout(hold);hold=setTimeout(()=>{held=true;setP(true)},350)});
+  b.addEventListener('pointerup',()=>clearTimeout(hold));
+  b.addEventListener('pointercancel',()=>clearTimeout(hold));
+  b.addEventListener('click',()=>{if(held){held=false;setP(false);return}show(i+d)});
+}
+story.addEventListener('click',e=>{if(e.target.id==='again'){setP(false);show(0)}});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}else if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}else if(e.key===' '){e.preventDefault();setP(!paused)}});
+const start=d=>{show(d?.i|0);requestAnimationFrame(tick)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
